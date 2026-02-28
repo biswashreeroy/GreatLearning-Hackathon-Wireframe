@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GL Hackathon — High Fidelity Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080B14;
+  --surface:#0E1220;
+  --surface2:#141828;
+  --surface3:#1C2235;
+  --border:#252A3E;
+  --border2:#2E3550;
+  --text:#E8EAF2;
+  --text2:#9AA0BC;
+  --text3:#5A6080;
+  --cyan:#00D4FF;
+  --cyan-dim:rgba(0,212,255,0.12);
+  --cyan-border:rgba(0,212,255,0.25);
+  --lime:#A8FF3E;
+  --lime-dim:rgba(168,255,62,0.1);
+  --red:#FF4D6A;
+  --red-dim:rgba(255,77,106,0.12);
+  --amber:#FFB830;
+  --amber-dim:rgba(255,184,48,0.1);
+  --green:#3DDE8F;
+  --green-dim:rgba(61,222,143,0.1);
+  --gold:#FFD700;
+}
+html{font-size:14px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* ═══ OUTER SHELL ═══ */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ═══ LEFT RAIL ═══ */
+.rail{
+  width:64px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px 0;
+  gap:4px;
+  z-index:20;
+  flex-shrink:0;
+}
+.rail-logo{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--cyan),#0066FF);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.2rem;color:#fff;
+  margin-bottom:12px;
+  flex-shrink:0;
+}
+.rail-divider{width:32px;height:1px;background:var(--border);margin:6px 0}
+.rail-btn{
+  width:40px;height:40px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  background:none;border:none;
+  color:var(--text3);font-size:1.15rem;
+  cursor:pointer;transition:all .15s;
+  position:relative;
+}
+.rail-btn:hover{background:var(--surface2);color:var(--text2)}
+.rail-btn.active{background:var(--cyan-dim);color:var(--cyan);border:1px solid var(--cyan-border)}
+.rail-btn .tooltip{
+  position:absolute;left:52px;top:50%;transform:translateY(-50%);
+  background:var(--surface3);border:1px solid var(--border2);
+  color:var(--text);font-size:0.72rem;font-weight:500;
+  padding:4px 10px;border-radius:6px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .15s;
+  font-family:'DM Mono',monospace;
+}
+.rail-btn:hover .tooltip{opacity:1}
+.rail-dot{
+  position:absolute;top:6px;right:6px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--red);border:2px solid var(--surface);
+}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar{
+  width:220px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  flex-shrink:0;
+  transition:transform .25s cubic-bezier(.4,0,.2,1);
+}
+.sidebar-head{
+  padding:16px 16px 12px;
+  border-bottom:1px solid var(--border);
+}
+.sidebar-event{
+  font-size:0.65rem;font-family:'DM Mono',monospace;
+  color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:4px;
+}
+.sidebar-title{font-size:0.9rem;font-weight:700;color:var(--text);line-height:1.2}
+.sidebar-meta{font-size:0.7rem;color:var(--text3);margin-top:4px}
+
+.sidebar-section{
+  padding:12px 16px 4px;
+  font-size:0.62rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:var(--text3);
+}
+.slink{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 16px;
+  font-size:0.8rem;font-weight:500;
+  color:var(--text2);cursor:pointer;
+  border-radius:0;transition:all .12s;
+  border-left:2px solid transparent;
+  position:relative;
+}
+.slink:hover{background:var(--surface2);color:var(--text)}
+.slink.active{
+  background:var(--cyan-dim);
+  color:var(--cyan);
+  border-left-color:var(--cyan);
+}
+.slink-icon{font-size:0.9rem;width:18px;flex-shrink:0}
+.slink-badge{
+  margin-left:auto;
+  background:var(--red);color:#fff;
+  font-size:0.6rem;font-family:'DM Mono',monospace;
+  padding:2px 6px;border-radius:10px;font-weight:600;
+}
+.slink-badge.green{background:var(--green);color:#000}
+.slink-badge.amber{background:var(--amber);color:#000}
+
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border)}
+.sidebar-user{display:flex;align-items:center;gap:8px}
+.s-avatar{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.68rem;font-weight:700;background:linear-gradient(135deg,#0044FF,var(--cyan));color:#fff;
+  flex-shrink:0;
+}
+.s-uname{font-size:0.78rem;font-weight:600}
+.s-urole{font-size:0.65rem;color:var(--text3);font-family:'DM Mono',monospace}
+
+/* ═══ MAIN VIEWPORT ═══ */
+.viewport{
+  flex:1;display:flex;flex-direction:column;
+  overflow:hidden;background:var(--bg);
+  position:relative;
+}
+
+/* ═══ TOP TOPBAR ═══ */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:52px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;z-index:10;
+}
+.tb-breadcrumb{
+  display:flex;align-items:center;gap:8px;
+  font-size:0.75rem;color:var(--text3);font-family:'DM Mono',monospace;
+}
+.tb-breadcrumb span{color:var(--text2)}
+.tb-breadcrumb .sep{color:var(--border2)}
+.tb-center{display:flex;align-items:center;gap:10px}
+.screen-pill{
+  background:var(--cyan-dim);border:1px solid var(--cyan-border);
+  color:var(--cyan);padding:4px 12px;border-radius:20px;
+  font-size:0.7rem;font-family:'DM Mono',monospace;font-weight:500;
+}
+.tb-screen-name{font-size:0.88rem;font-weight:600;color:var(--text)}
+.tb-actions{display:flex;align-items:center;gap:8px}
+.tb-chip{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:6px;
+  font-size:0.72rem;font-weight:600;
+  border:1px solid;cursor:pointer;
+  font-family:'DM Mono',monospace;
+}
+.chip-cyan{color:var(--cyan);border-color:var(--cyan-border);background:var(--cyan-dim)}
+.chip-red{color:var(--red);border-color:rgba(255,77,106,.25);background:var(--red-dim)}
+.chip-green{color:var(--green);border-color:rgba(61,222,143,.25);background:var(--green-dim)}
+
+/* ═══ CONTENT AREA ═══ */
+.content-area{
+  flex:1;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--border2) transparent;
+}
+
+/* ═══ SCREEN WRAPPER ═══ */
+.screen{display:none;animation:fadeUp .3s ease both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════════════════
+   SHARED COMPONENTS
+══════════════════════════════════ */
+.gl-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.gl-card-head{
+  padding:14px 18px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.gl-card-title{
+  font-size:0.78rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;
+  color:var(--text2);
+  display:flex;align-items:center;gap:8px;
+}
+.gl-card-body{padding:18px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 16px;border-radius:6px;
+  font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;
+  cursor:pointer;border:none;transition:all .15s;
+}
+.btn-primary{background:var(--cyan);color:#000}
+.btn-primary:hover{background:#00BFEA}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--surface2);color:var(--text)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-lime{background:var(--lime);color:#000}
+.btn-sm{padding:5px 10px;font-size:0.72rem}
+
+.input{
+  width:100%;padding:9px 12px;
+  background:var(--surface2);
+  border:1px solid var(--border2);
+  border-radius:6px;
+  font-family:'DM Sans',sans-serif;font-size:0.82rem;
+  color:var(--text);outline:none;
+  transition:border-color .15s;
+}
+.input:focus{border-color:var(--cyan)}
+.input::placeholder{color:var(--text3)}
+.input.filled{border-color:var(--green);background:rgba(61,222,143,.05)}
+
+.label{
+  font-size:0.72rem;font-weight:600;
+  color:var(--text2);margin-bottom:5px;
+  display:flex;align-items:center;gap:4px;
+}
+.req{color:var(--red)}
+
+.tag{
+  display:inline-flex;align-items:center;
+  padding:3px 10px;border-radius:4px;
+  font-size:0.68rem;font-weight:600;
+  border:1px solid;cursor:pointer;
+  font-family:'DM Mono',monospace;
+}
+.tag-on{background:var(--cyan-dim);color:var(--cyan);border-color:var(--cyan-border)}
+.tag-off{background:var(--surface2);color:var(--text3);border-color:var(--border2)}
+.tag-off:hover{border-color:var(--border2);color:var(--text2)}
+
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;
+  font-size:0.65rem;font-weight:600;
+  font-family:'DM Mono',monospace;
+}
+.pill-cyan{background:var(--cyan-dim);color:var(--cyan);border:1px solid var(--cyan-border)}
+.pill-red{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,77,106,.25)}
+.pill-green{background:var(--green-dim);color:var(--green);border:1px solid rgba(61,222,143,.25)}
+.pill-amber{background:var(--amber-dim);color:var(--amber);border:1px solid rgba(255,184,48,.25)}
+.pill-ghost{background:var(--surface2);color:var(--text3);border:1px solid var(--border)}
+
+.divider{height:1px;background:var(--border);margin:16px 0}
+
+/* pulse dot */
+.pulse-dot{
+  width:7px;height:7px;border-radius:50%;
+  display:inline-block;
+  animation:pulseDot 2s infinite;
+}
+.pd-red{background:var(--red);box-shadow:0 0 6px var(--red)}
+.pd-green{background:var(--green);box-shadow:0 0 6px var(--green)}
+.pd-cyan{background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+
+/* ══════════════════════════════════
+   SCREEN 1 — LANDING PAGE
+══════════════════════════════════ */
+#s1{background:var(--bg)}
+
+.s1-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:60px;
+  background:rgba(8,11,20,.8);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+}
+.s1-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.4rem;letter-spacing:.04em;
+  color:#fff;
+}
+.s1-logo em{color:var(--cyan);font-style:normal}
+.s1-navlinks{display:flex;align-items:center;gap:24px}
+.s1-navlinks a{font-size:0.8rem;color:var(--text2);text-decoration:none;font-weight:500}
+.s1-navlinks a:hover{color:var(--text)}
+
+.s1-hero{
+  padding:64px 40px 40px;
+  position:relative;overflow:hidden;
+  min-height:400px;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,212,255,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,64,255,0.05) 0%, transparent 50%);
+}
+/* grid overlay */
+.s1-hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+.s1-hero-inner{position:relative;display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+
+.s1-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--cyan-border);background:var(--cyan-dim);
+  color:var(--cyan);padding:5px 14px;border-radius:20px;
+  font-size:0.7rem;font-family:'DM Mono',monospace;font-weight:500;
+  letter-spacing:.06em;margin-bottom:20px;
+}
+.s1-h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;line-height:.95;letter-spacing:.02em;
+  color:#fff;margin-bottom:10px;
+}
+.s1-h1 .accent{
+  -webkit-text-stroke:2px var(--cyan);
+  color:transparent;
+}
+.s1-sub{
+  font-size:0.95rem;color:var(--text2);
+  line-height:1.65;max-width:460px;margin-bottom:28px;
+}
+.s1-cta-row{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+
+/* countdown */
+.s1-countdown{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:20px;
+}
+.s1-cd-label{
+  font-size:0.65rem;font-family:'DM Mono',monospace;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:14px;
+}
+.s1-cd-row{display:flex;gap:8px}
+.s1-cd-unit{
+  flex:1;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:8px;padding:12px 8px;text-align:center;
+}
+.s1-cd-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;color:var(--cyan);line-height:1;
+}
+.s1-cd-unit-label{
+  font-size:0.6rem;color:var(--text3);
+  font-family:'DM Mono',monospace;margin-top:2px;text-transform:uppercase;
+}
+
+.s1-prizes{margin-top:16px}
+.s1-prize-row{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.s1-prize-row:last-child{border-bottom:none}
+.s1-prize-rank{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;
+  width:28px;text-align:center;
+}
+.s1-prize-name{font-size:0.82rem;font-weight:600;flex:1}
+.s1-prize-amount{
+  font-family:'DM Mono',monospace;font-size:0.88rem;
+  font-weight:700;color:var(--lime);
+}
+
+/* stats strip */
+.s1-stats{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--surface);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.s1-stat{
+  padding:16px 20px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.s1-stat:last-child{border-right:none}
+.s1-stat-n{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;color:var(--cyan);line-height:1;
+}
+.s1-stat-l{font-size:0.68rem;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace}
+
+/* timeline */
+.s1-timeline-section{padding:32px 40px;display:grid;grid-template-columns:1fr 340px;gap:40px}
+.section-label{
+  font-size:0.65rem;font-family:'DM Mono',monospace;
+  color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:20px;
+}
+.tl-item{display:flex;align-items:flex-start;gap:14px;padding-bottom:20px;position:relative}
+.tl-item::before{content:'';position:absolute;left:13px;top:28px;bottom:0;width:1px;background:var(--border)}
+.tl-item:last-child::before{display:none}
+.tl-dot{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;font-weight:700;flex-shrink:0;
+}
+.tl-dot.done{background:var(--green);color:#000}
+.tl-dot.now{background:var(--cyan);color:#000;box-shadow:0 0 12px rgba(0,212,255,.5)}
+.tl-dot.soon{background:var(--surface2);border:1px solid var(--border2);color:var(--text3)}
+.tl-date{font-size:0.68rem;color:var(--text3);font-family:'DM Mono',monospace}
+.tl-name{font-size:0.85rem;font-weight:600;color:var(--text)}
+
+/* faq */
+.faq-item{border-bottom:1px solid var(--border);padding:12px 0;cursor:pointer}
+.faq-q{font-size:0.82rem;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.faq-a{font-size:0.78rem;color:var(--text2);margin-top:8px;line-height:1.6;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-icon{color:var(--text3);transition:transform .2s}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:var(--cyan)}
+
+/* ══════════════════════════════════
+   SCREEN 2 — REGISTRATION
+══════════════════════════════════ */
+#s2{min-height:100%}
+.s2-wrap{max-width:900px;margin:0 auto;padding:32px 24px}
+
+.s2-progress{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;margin-bottom:36px;
+}
+.s2-step{display:flex;align-items:center;gap:0}
+.s2-step-circle{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:700;
+  font-family:'DM Mono',monospace;
+}
+.s2-step-circle.done{background:var(--green);color:#000}
+.s2-step-circle.active{background:var(--cyan);color:#000;box-shadow:0 0 16px rgba(0,212,255,.4)}
+.s2-step-circle.idle{background:var(--surface2);border:1px solid var(--border2);color:var(--text3)}
+.s2-step-line{width:80px;height:1px;background:var(--border)}
+.s2-step-line.done{background:var(--green)}
+.s2-step-label{
+  font-size:0.7rem;font-family:'DM Mono',monospace;
+  text-align:center;margin-top:6px;
+}
+.s2-step-group{display:flex;flex-direction:column;align-items:center}
+
+.s2-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.s2-main-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.s2-card-head{
+  padding:20px 24px;border-bottom:1px solid var(--border);
+  background:linear-gradient(to right, rgba(0,212,255,.04), transparent);
+}
+.s2-card-title{font-size:1.15rem;font-weight:700;color:var(--text)}
+.s2-card-sub{font-size:0.78rem;color:var(--text3);margin-top:3px}
+.s2-card-body{padding:24px}
+
+.s2-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.s2-opt{
+  border:1.5px solid var(--border2);border-radius:8px;padding:16px;
+  cursor:pointer;transition:all .15s;background:var(--surface2);
+}
+.s2-opt:hover{border-color:var(--border2);background:var(--surface3)}
+.s2-opt.sel{border-color:var(--cyan);background:var(--cyan-dim)}
+.s2-opt-icon{font-size:1.3rem;margin-bottom:8px}
+.s2-opt-title{font-size:0.85rem;font-weight:700;color:var(--text)}
+.s2-opt-desc{font-size:0.72rem;color:var(--text3);margin-top:3px}
+
+.field{margin-bottom:14px}
+
+/* team preview card */
+.team-preview{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.tp-header{
+  padding:14px 16px;
+  background:linear-gradient(135deg,#0d1432,#0a2060);
+  border-bottom:1px solid var(--border);
+}
+.tp-name{font-size:0.95rem;font-weight:700;color:#fff}
+.tp-code{
+  font-family:'DM Mono',monospace;font-size:0.65rem;
+  color:var(--cyan);margin-top:3px;letter-spacing:.08em;
+}
+.tp-member{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border)}
+.tp-member:last-of-type{border-bottom:none}
+.tp-av{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-weight:700;color:#fff;flex-shrink:0;
+}
+.tp-slot{
+  width:30px;height:30px;border-radius:50%;
+  border:1.5px dashed var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);font-size:0.8rem;flex-shrink:0;
+}
+.tp-mn{font-size:0.8rem;font-weight:600;flex:1}
+.tp-mr{font-size:0.65rem;color:var(--text3);font-family:'DM Mono',monospace}
+.tp-cap{
+  padding:10px 16px;
+  background:var(--surface2);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cap-bar{flex:1;height:3px;background:var(--border);border-radius:2px;margin:0 12px;overflow:hidden}
+.cap-fill{height:100%;background:var(--cyan);border-radius:2px;width:25%}
+.cap-text{font-size:0.68rem;font-family:'DM Mono',monospace;color:var(--cyan)}
+
+/* ══════════════════════════════════
+   SCREEN 3 — DASHBOARD
+══════════════════════════════════ */
+#s3{min-height:100%}
+.s3-topbar{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;padding:0 20px;height:52px;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.s3-team-info{display:flex;align-items:center;gap:10px}
+.s3-team-name{font-size:0.85rem;font-weight:700}
+.s3-countdown-center{
+  display:flex;align-items:center;gap:10px;
+}
+.s3-cd-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;color:var(--red);
+  letter-spacing:.05em;
+}
+.s3-cd-sublabel{font-size:0.6rem;color:var(--text3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}
+.s3-right-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+
+.s3-layout{display:grid;grid-template-columns:200px 1fr 220px;height:calc(100vh - 52px - 52px - 52px)}
+.s3-leftnav{
+  background:var(--surface);border-right:1px solid var(--border);
+  padding:12px 0;
+}
+.s3-nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 16px;font-size:0.8rem;font-weight:500;
+  color:var(--text2);cursor:pointer;
+  border-left:2px solid transparent;transition:all .12s;
+}
+.s3-nav-item:hover{background:var(--surface2);color:var(--text)}
+.s3-nav-item.active{
+  background:var(--cyan-dim);color:var(--cyan);
+  border-left-color:var(--cyan);
+}
+.s3-badge{
+  margin-left:auto;background:var(--red);color:#fff;
+  font-size:0.6rem;padding:1px 6px;border-radius:8px;
+  font-family:'DM Mono',monospace;
+}
+
+.s3-main{padding:20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+
+.problem-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;
+}
+.pc-top{
+  padding:16px 20px;
+  background:linear-gradient(to right, rgba(0,212,255,.05), transparent);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;justify-content:space-between;
+}
+.pc-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green-dim);border:1px solid rgba(61,222,143,.3);
+  color:var(--green);padding:3px 10px;border-radius:4px;
+  font-size:0.65rem;font-family:'DM Mono',monospace;font-weight:600;
+  margin-bottom:10px;
+}
+.pc-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;color:#fff;line-height:1;margin-bottom:6px;letter-spacing:.02em;
+}
+.pc-desc{font-size:0.82rem;color:var(--text2);line-height:1.65}
+.pc-read-more{
+  display:inline-flex;align-items:center;gap:5px;
+  color:var(--cyan);font-size:0.78rem;font-weight:600;
+  margin-top:10px;cursor:pointer;
+}
+
+.announce-feed{}
+.ann-item{
+  padding:12px 0;border-bottom:1px solid var(--border);
+  display:flex;gap:12px;align-items:flex-start;
+}
+.ann-item:last-child{border-bottom:none}
+.ann-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.ann-dot.unread{background:var(--cyan);box-shadow:0 0 6px rgba(0,212,255,.5)}
+.ann-dot.read{background:var(--border2)}
+.ann-text{font-size:0.82rem;color:var(--text);line-height:1.5}
+.ann-time{font-size:0.65rem;color:var(--text3);margin-top:3px;font-family:'DM Mono',monospace}
+
+.s3-right{
+  border-left:1px solid var(--border);
+  padding:16px;display:flex;flex-direction:column;gap:12px;
+  background:var(--surface);overflow-y:auto;
+}
+.submit-cta-card{
+  background:linear-gradient(135deg,#0d2060,#0a3080);
+  border:1px solid rgba(0,212,255,.2);
+  border-radius:10px;padding:18px;text-align:center;
+  cursor:pointer;transition:all .2s;
+}
+.submit-cta-card:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,212,255,.15)}
+.submit-cta-icon{font-size:1.8rem;margin-bottom:8px}
+.submit-cta-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.15rem;color:#fff;letter-spacing:.04em;
+}
+.submit-cta-sub{font-size:0.7rem;color:rgba(255,255,255,.5);margin-top:2px}
+.submit-progress-bar{height:3px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:12px;overflow:hidden}
+.submit-progress-fill{height:100%;background:var(--cyan);border-radius:2px;width:72%;transition:width 1s}
+.submit-progress-label{font-size:0.62rem;color:rgba(255,255,255,.3);margin-top:5px;font-family:'DM Mono',monospace}
+
+.team-status-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.tsc-head{padding:10px 14px;border-bottom:1px solid var(--border);font-size:0.72rem;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
+.tm-row{display:flex;align-items:center;gap:8px;padding:8px 14px}
+.tm-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:#fff;flex-shrink:0}
+.tm-name{font-size:0.78rem;font-weight:600;flex:1}
+.tm-online{width:7px;height:7px;border-radius:50%}
+.tm-online.on{background:var(--green);box-shadow:0 0 5px var(--green)}
+.tm-online.off{background:var(--text3)}
+
+/* ══════════════════════════════════
+   SCREEN 4 — SUBMISSION
+══════════════════════════════════ */
+#s4{min-height:100%}
+.s4-head{
+  padding:16px 28px;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.s4-title{font-size:1.05rem;font-weight:700}
+.s4-meta{font-size:0.72rem;color:var(--text3);margin-top:1px;font-family:'DM Mono',monospace}
+.s4-body{display:grid;grid-template-columns:1fr 260px}
+.s4-form{padding:24px 28px;overflow-y:auto}
+.form-section{margin-bottom:24px}
+.form-section-title{
+  font-size:0.65rem;font-family:'DM Mono',monospace;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.12em;
+  margin-bottom:14px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.textarea{
+  width:100%;padding:9px 12px;min-height:72px;resize:vertical;
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.82rem;
+  color:var(--text);outline:none;
+}
+.textarea:focus{border-color:var(--cyan)}
+.upload-zone{
+  border:1.5px dashed var(--border2);border-radius:8px;
+  padding:20px;text-align:center;background:var(--surface2);cursor:pointer;
+  transition:border-color .15s;
+}
+.upload-zone:hover{border-color:var(--cyan)}
+.upload-icon{font-size:1.4rem;margin-bottom:6px}
+.upload-text{font-size:0.78rem;color:var(--text2)}
+.upload-hint{font-size:0.65rem;color:var(--text3);margin-top:3px}
+.tags-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+.s4-sidebar{
+  padding:20px 16px;background:var(--surface);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;gap:14px;
+}
+.checklist{display:flex;flex-direction:column;gap:6px}
+.check-item{display:flex;align-items:center;gap:8px;font-size:0.8rem}
+.check-icon{
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.6rem;flex-shrink:0;
+}
+.ci-done{background:var(--green);color:#000}
+.ci-pend{background:var(--surface2);border:1.5px solid var(--border2)}
+.check-text-done{color:var(--text3);text-decoration:line-through}
+.check-text{color:var(--text2)}
+
+.autosave-bar{
+  display:flex;align-items:center;gap:6px;
+  background:var(--green-dim);border:1px solid rgba(61,222,143,.25);
+  border-radius:6px;padding:7px 10px;
+}
+.autosave-text{font-size:0.72rem;color:var(--green);font-weight:500}
+
+.version-history{background:var(--surface2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.vh-head{padding:8px 12px;font-size:0.68rem;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border)}
+.vh-row{padding:8px 12px;font-size:0.72rem;color:var(--text3);font-family:'DM Mono',monospace;border-bottom:1px solid var(--border)}
+.vh-row:last-child{border-bottom:none}
+
+.s4-footer{
+  padding:12px 28px;background:var(--surface);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.s4-footer-note{font-size:0.72rem;color:var(--text3);max-width:400px;line-height:1.4}
+
+/* ══════════════════════════════════
+   SCREEN 5 — JUDGE
+══════════════════════════════════ */
+#s5{min-height:100%}
+.s5-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:56px;
+  background:var(--surface);border-bottom:1px solid var(--border);
+}
+.s5-judge-pill{display:flex;align-items:center;gap:10px}
+.s5-j-av{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,#0044FF,var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.72rem;font-weight:700;color:#fff;
+}
+.s5-j-name{font-size:0.85rem;font-weight:700}
+.s5-j-track{font-size:0.65rem;color:var(--text3);font-family:'DM Mono',monospace}
+.s5-progress{
+  display:flex;flex-direction:column;align-items:center;
+}
+.s5-prog-num{
+  font-family:'Bebas Neue',sans-serif;font-size:1.3rem;
+  color:var(--cyan);line-height:1;
+}
+.s5-prog-label{font-size:0.62rem;color:var(--text3);font-family:'DM Mono',monospace}
+.s5-prog-bar{
+  width:120px;height:3px;background:var(--border);
+  border-radius:2px;margin-top:4px;overflow:hidden;
+}
+.s5-prog-fill{height:100%;background:var(--cyan);width:40%}
+
+.s5-layout{display:grid;grid-template-columns:260px 1fr}
+.s5-list{
+  background:var(--surface);border-right:1px solid var(--border);
+  overflow-y:auto;
+}
+.s5-list-head{
+  padding:10px 16px;font-size:0.65rem;font-family:'DM Mono',monospace;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.1em;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.s5-sub-item{
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .12s;
+  border-left:2px solid transparent;
+}
+.s5-sub-item:hover{background:var(--surface2)}
+.s5-sub-item.active{background:var(--cyan-dim);border-left-color:var(--cyan)}
+.s5-sub-team{font-size:0.85rem;font-weight:700;color:var(--text)}
+.s5-sub-proj{font-size:0.72rem;color:var(--text3);margin-top:2px}
+.s5-sub-footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.s5-score-preview{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--cyan)}
+
+.s5-detail{padding:22px 26px;overflow-y:auto}
+.s5-det-header{margin-bottom:18px}
+.s5-det-team{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.8rem;color:#fff;letter-spacing:.02em;line-height:1;
+}
+.s5-det-project{font-size:0.88rem;color:var(--text2);margin-top:4px}
+.s5-links{display:flex;gap:8px;margin-top:12px}
+.s5-link-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 12px;background:var(--surface2);
+  border:1px solid var(--border2);border-radius:6px;
+  font-size:0.72rem;color:var(--text2);cursor:pointer;
+}
+.s5-link-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+
+.rubric-title{
+  font-size:0.65rem;font-family:'DM Mono',monospace;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.12em;
+  margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.criterion{margin-bottom:16px}
+.crit-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.crit-name{font-size:0.82rem;font-weight:600}
+.crit-right{display:flex;align-items:center;gap:12px}
+.crit-weight{font-size:0.65rem;color:var(--text3);font-family:'DM Mono',monospace}
+.crit-score{
+  font-family:'Bebas Neue',sans-serif;font-size:1.2rem;
+  color:var(--cyan);min-width:24px;text-align:right;
+}
+.slider-wrap{position:relative}
+.slider-track{height:5px;background:var(--border);border-radius:3px;position:relative;cursor:pointer}
+.slider-fill{height:100%;border-radius:3px;background:linear-gradient(to right,#0066FF,var(--cyan));transition:width .15s}
+.slider-thumb{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--cyan);border:2px solid var(--bg);
+  box-shadow:0 0 8px rgba(0,212,255,.5);
+  position:absolute;top:50%;transform:translate(-50%,-50%);
+  cursor:grab;
+}
+.scale-labels{display:flex;justify-content:space-between;margin-top:4px;font-size:0.58rem;color:var(--text3);font-family:'DM Mono',monospace}
+
+.total-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:14px 18px;margin-top:16px;
+}
+.total-label{font-size:0.78rem;color:var(--text2);font-weight:600}
+.total-score{
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;
+  color:var(--cyan);letter-spacing:.04em;
+}
+.total-out{font-size:0.72rem;color:var(--text3)}
+
+.comment-box{margin-top:14px}
+.comment-textarea{
+  width:100%;padding:9px 12px;height:56px;resize:none;
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:6px;font-family:'DM Sans',sans-serif;
+  font-size:0.8rem;color:var(--text);outline:none;
+}
+.comment-textarea:focus{border-color:var(--cyan)}
+.judge-actions{display:flex;gap:8px;margin-top:12px}
+
+/* ══════════════════════════════════
+   SCREEN 6 — LEADERBOARD
+══════════════════════════════════ */
+#s6{min-height:100%}
+.s6-hero{
+  padding:36px 40px;
+  background:linear-gradient(135deg,#08040F 0%,#0d0830 50%,#050d20 100%);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;text-align:center;
+}
+.s6-hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(168,255,62,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 100%, rgba(0,212,255,.04) 0%, transparent 50%);
+}
+.s6-hero-inner{position:relative}
+.s6-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:3.2rem;color:#fff;letter-spacing:.06em;
+  margin-bottom:6px;
+}
+.s6-title em{color:var(--lime);font-style:normal}
+.s6-sub{font-size:0.82rem;color:var(--text3);margin-bottom:20px}
+.s6-stats-row{
+  display:inline-flex;gap:0;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;overflow:hidden;
+}
+.s6-hstat{
+  padding:10px 24px;border-right:1px solid rgba(255,255,255,.08);
+  text-align:center;
+}
+.s6-hstat:last-child{border-right:none}
+.s6-hstat-n{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;color:var(--lime);line-height:1;
+}
+.s6-hstat-l{font-size:0.62rem;color:rgba(255,255,255,.35);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+.s6-podium{
+  display:grid;grid-template-columns:1fr 1.15fr 1fr;
+  gap:14px;padding:28px 32px;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  align-items:end;
+}
+.podium-card{
+  border-radius:10px;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 12px 18px;
+  border:1px solid var(--border);transition:transform .2s;
+  cursor:pointer;
+}
+.podium-card:hover{transform:translateY(-3px)}
+.podium-card.p1{
+  background:linear-gradient(180deg,rgba(255,215,0,.08) 0%,var(--surface) 100%);
+  border-color:rgba(255,215,0,.25);
+}
+.podium-card.p2{background:var(--surface2)}
+.podium-card.p3{
+  background:linear-gradient(180deg,rgba(205,127,50,.06) 0%,var(--surface) 100%);
+  border-color:rgba(205,127,50,.2);
+}
+.medal{
+  font-size:2rem;margin-bottom:10px;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.3));
+}
+.p2 .medal{filter:drop-shadow(0 0 6px rgba(192,192,192,.3))}
+.p3 .medal{filter:drop-shadow(0 0 6px rgba(205,127,50,.3))}
+.pod-rank{
+  font-family:'DM Mono',monospace;font-size:0.62rem;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:6px;
+}
+.pod-team{font-size:0.88rem;font-weight:700;color:var(--text);text-align:center}
+.pod-project{font-size:0.72rem;color:var(--text3);text-align:center;margin-top:2px}
+.pod-score{
+  font-family:'Bebas Neue',sans-serif;font-size:2rem;
+  margin-top:10px;line-height:1;
+}
+.p1 .pod-score{color:var(--gold)}
+.p2 .pod-score{color:#C0C0C0}
+.p3 .pod-score{color:#CD7F32}
+.pod-prize{
+  margin-top:8px;padding:3px 12px;border-radius:20px;
+  font-size:0.72rem;font-weight:700;font-family:'DM Mono',monospace;
+}
+.p1 .pod-prize{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.25)}
+.p2 .pod-prize{background:rgba(192,192,192,.1);color:#C0C0C0;border:1px solid rgba(192,192,192,.2)}
+.p3 .pod-prize{background:rgba(205,127,50,.1);color:#CD7F32;border:1px solid rgba(205,127,50,.2)}
+
+.s6-table-section{padding:16px 24px}
+.s6-table-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;
+}
+.s6-table{width:100%;border-collapse:collapse}
+.s6-table th{
+  text-align:left;padding:8px 12px;
+  font-size:0.62rem;font-family:'DM Mono',monospace;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.1em;
+  border-bottom:1px solid var(--border);
+}
+.s6-table td{
+  padding:10px 12px;font-size:0.82rem;
+  border-bottom:1px solid var(--border);
+  transition:background .1s;
+}
+.s6-table tr:hover td{background:var(--surface2)}
+.s6-rank-num{
+  font-family:'Bebas Neue',sans-serif;font-size:1rem;
+  color:var(--text3);
+}
+.s6-team-cell{font-weight:700}
+.s6-proj-cell{font-size:0.75rem;color:var(--text3)}
+.s6-score-val{
+  font-family:'DM Mono',monospace;font-weight:700;
+  color:var(--text);
+}
+.score-bar-cell{width:100px}
+.score-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:2px;background:linear-gradient(to right,#0066FF,var(--cyan))}
+.highlight-row td{background:rgba(168,255,62,.04)!important}
+.highlight-row .s6-team-cell{color:var(--lime)}
+
+/* ═══ SCREEN NAV BAR (bottom) ═══ */
+.screen-nav{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 24px;
+  background:var(--surface);border-top:1px solid var(--border);
+  flex-shrink:0;
+}
+.sn-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:6px 14px;border-radius:20px;
+  font-size:0.72rem;font-weight:600;
+  font-family:'DM Mono',monospace;
+  cursor:pointer;border:1px solid var(--border2);
+  background:none;color:var(--text3);
+  transition:all .15s;
+}
+.sn-btn:hover{background:var(--surface2);color:var(--text);border-color:var(--border2)}
+.sn-btn.active{background:var(--cyan-dim);color:var(--cyan);border-color:var(--cyan-border)}
+
+/* ═══ GLOBAL SCROLLBAR ═══ */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- LEFT ICON RAIL -->
+  <div class="rail">
+    <div class="rail-logo">GL</div>
+    <div class="rail-divider"></div>
+    <button class="rail-btn" onclick="setScreen(1)" title="">
+      <span>🏠</span>
+      <span class="tooltip">Landing Page</span>
+    </button>
+    <button class="rail-btn" onclick="setScreen(2)">
+      <span>👥</span>
+      <span class="tooltip">Team Registration</span>
+    </button>
+    <button class="rail-btn" onclick="setScreen(3)">
+      <span>⚡</span>
+      <span class="tooltip">Dashboard</span>
+    </button>
+    <button class="rail-btn" onclick="setScreen(4)">
+      <span>📤</span>
+      <span class="tooltip">Submit Project</span>
+      <span class="rail-dot"></span>
+    </button>
+    <button class="rail-btn" onclick="setScreen(5)">
+      <span>⚖️</span>
+      <span class="tooltip">Judge Panel</span>
+    </button>
+    <button class="rail-btn" onclick="setScreen(6)">
+      <span>🏆</span>
+      <span class="tooltip">Leaderboard</span>
+    </button>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-event">GL Hackathon 2024</div>
+      <div class="sidebar-title" id="sb-screen-title">Landing Page</div>
+      <div class="sidebar-meta" id="sb-meta">Public · Pre-event</div>
+    </div>
+
+    <div class="sidebar-section">Screens</div>
+    <div class="slink active" onclick="setScreen(1)" id="slink-1">
+      <span class="slink-icon">🏠</span> Landing Page
+      <span class="slink-badge green">P0</span>
+    </div>
+    <div class="slink" onclick="setScreen(2)" id="slink-2">
+      <span class="slink-icon">👥</span> Team Registration
+      <span class="slink-badge green">P0</span>
+    </div>
+    <div class="slink" onclick="setScreen(3)" id="slink-3">
+      <span class="slink-icon">⚡</span> Participant Dashboard
+      <span class="slink-badge green">P0</span>
+    </div>
+    <div class="slink" onclick="setScreen(4)" id="slink-4">
+      <span class="slink-icon">📤</span> Submission Portal
+      <span class="slink-badge green">P0</span>
+    </div>
+    <div class="slink" onclick="setScreen(5)" id="slink-5">
+      <span class="slink-icon">⚖️</span> Judge Dashboard
+      <span class="slink-badge amber">P1</span>
+    </div>
+    <div class="slink" onclick="setScreen(6)" id="slink-6">
+      <span class="slink-icon">🏆</span> Leaderboard
+    </div>
+
+    <div class="sidebar-section" style="margin-top:8px">Legend</div>
+    <div style="padding:8px 16px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text3)">
+        <span style="background:var(--green);color:#000;padding:1px 6px;border-radius:3px;font-size:0.6rem;font-weight:700">P0</span> Must launch
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text3)">
+        <span style="background:var(--amber);color:#000;padding:1px 6px;border-radius:3px;font-size:0.6rem;font-weight:700">P1</span> Quality + trust
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:0.72rem;color:var(--text3)">
+        <span style="background:var(--border2);color:var(--text2);padding:1px 6px;border-radius:3px;font-size:0.6rem;font-weight:700">P2</span> Nice to have
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="s-avatar">AR</div>
+        <div>
+          <div class="s-uname">Arjun Rao</div>
+          <div class="s-urole">participant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN VIEWPORT -->
+  <div class="viewport">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="tb-breadcrumb">
+        GL Hackathon <span class="sep">/</span>
+        <span id="tb-page">Landing Page</span>
+      </div>
+      <div class="tb-center">
+        <span class="screen-pill" id="tb-pill">01 / 06</span>
+        <span class="tb-screen-name" id="tb-name">Event Landing Page</span>
+      </div>
+      <div class="tb-actions">
+        <span class="tb-chip chip-cyan" id="tb-tag1">P0 Critical</span>
+        <span class="tb-chip chip-green" id="tb-tag2">Participant</span>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-area">
+
+      <!-- ════════════ S1: LANDING ════════════ -->
+      <div class="screen active" id="s1">
+        <nav class="s1-nav">
+          <div class="s1-logo">Great<em>Learning</em></div>
+          <div class="s1-navlinks">
+            <a href="#">About</a><a href="#">Prizes</a><a href="#">Timeline</a><a href="#">FAQ</a>
+            <button class="btn btn-ghost btn-sm" style="margin-left:8px">Sign In</button>
+            <button class="btn btn-primary btn-sm">Register Free →</button>
+          </div>
+        </nav>
+
+        <div class="s1-hero">
+          <div class="s1-hero-inner">
+            <div>
+              <div class="s1-kicker">
+                <span class="pulse-dot pd-red"></span>
+                REGISTRATION OPEN · 100 TEAMS MAX · ONLINE
+              </div>
+              <div class="s1-h1">Build<br>Something<br><span class="accent">Real.</span></div>
+              <div class="s1-sub">Great Learning's first online hackathon. 48 hours. Real problems. Expert judges. Serious cash prizes. Open to all GL learners — solo or team.</div>
+              <div class="s1-cta-row">
+                <button class="btn btn-primary" style="padding:10px 22px;font-size:0.88rem">Register Your Team →</button>
+                <button class="btn btn-ghost" style="padding:10px 18px;font-size:0.82rem">View Problem Brief ↗</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;margin-top:4px">
+                <div style="display:flex">
+                  <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#0044FF,var(--cyan));border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:700;margin-right:-8px;color:#fff">AR</div>
+                  <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--green),#00AA55);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:700;margin-right:-8px;color:#fff">KM</div>
+                  <div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--red),#CC0044);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:700;margin-right:-8px;color:#fff">PS</div>
+                  <div style="width:24px;height:24px;border-radius:50%;background:var(--surface3);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:700;color:var(--text2)">+</div>
+                </div>
+                <span style="font-size:0.75rem;color:var(--text3)"><strong style="color:var(--text)">63 teams</strong> registered · 37 spots left</span>
+              </div>
+            </div>
+            <div>
+              <div class="s1-countdown">
+                <div class="s1-cd-label">⏱ Registration closes in</div>
+                <div class="s1-cd-row">
+                  <div class="s1-cd-unit"><div class="s1-cd-num" id="cd-d">12</div><div class="s1-cd-unit-label">Days</div></div>
+                  <div class="s1-cd-unit"><div class="s1-cd-num" id="cd-h">06</div><div class="s1-cd-unit-label">Hrs</div></div>
+                  <div class="s1-cd-unit"><div class="s1-cd-num" id="cd-m">44</div><div class="s1-cd-unit-label">Min</div></div>
+                  <div class="s1-cd-unit"><div class="s1-cd-num" id="cd-s">22</div><div class="s1-cd-unit-label">Sec</div></div>
+                </div>
+              </div>
+              <div class="s1-prizes" style="margin-top:16px">
+                <div style="font-size:0.62rem;font-family:'DM Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">Prize Pool</div>
+                <div class="s1-prize-row">
+                  <div class="s1-prize-rank" style="color:var(--gold)">🥇</div>
+                  <div class="s1-prize-name">First Place</div>
+                  <div class="s1-prize-amount">₹75,000</div>
+                </div>
+                <div class="s1-prize-row">
+                  <div class="s1-prize-rank" style="color:#C0C0C0">🥈</div>
+                  <div class="s1-prize-name">Second Place</div>
+                  <div class="s1-prize-amount">₹50,000</div>
+                </div>
+                <div class="s1-prize-row">
+                  <div class="s1-prize-rank" style="color:#CD7F32">🥉</div>
+                  <div class="s1-prize-name">Third Place</div>
+                  <div class="s1-prize-amount">₹25,000</div>
+                </div>
+                <div class="s1-prize-row" style="border-bottom:none">
+                  <div class="s1-prize-rank">🎁</div>
+                  <div class="s1-prize-name" style="color:var(--text3)">+ More rewards TBA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-stats">
+          <div class="s1-stat"><div class="s1-stat-n">63</div><div class="s1-stat-l">Teams Registered</div></div>
+          <div class="s1-stat"><div class="s1-stat-n">37</div><div class="s1-stat-l">Spots Remaining</div></div>
+          <div class="s1-stat"><div class="s1-stat-n">₹1.5L</div><div class="s1-stat-l">Total Prize Pool</div></div>
+          <div class="s1-stat"><div class="s1-stat-n">48h</div><div class="s1-stat-l">Hack Duration</div></div>
+          <div class="s1-stat"><div class="s1-stat-n">5</div><div class="s1-stat-l">Expert Judges</div></div>
+        </div>
+
+        <div class="s1-timeline-section">
+          <div>
+            <div class="section-label">// Event Timeline</div>
+            <div class="tl-item"><div class="tl-dot done">✓</div><div><div class="tl-date">Dec 01, 2024</div><div class="tl-name">Registration Opens</div></div></div>
+            <div class="tl-item"><div class="tl-dot now">→</div><div><div class="tl-date">Dec 14, 2024</div><div class="tl-name" style="color:var(--cyan)">Registration Closes <span class="pill pill-cyan" style="margin-left:6px;font-size:0.6rem">NOW</span></div></div></div>
+            <div class="tl-item"><div class="tl-dot soon">3</div><div><div class="tl-date">Dec 20 · 10:00 AM IST</div><div class="tl-name">Hackathon Starts — Problem Released</div></div></div>
+            <div class="tl-item"><div class="tl-dot soon">4</div><div><div class="tl-date">Dec 22 · 10:00 AM IST</div><div class="tl-name">Submission Deadline</div></div></div>
+            <div class="tl-item" style="padding-bottom:0"><div class="tl-dot soon">5</div><div><div class="tl-date">Dec 25, 2024</div><div class="tl-name">Results Announced</div></div></div>
+          </div>
+          <div>
+            <div class="section-label">// FAQ</div>
+            <div class="faq-item open" onclick="this.classList.toggle('open')">
+              <div class="faq-q">Who can participate? <span class="faq-icon">+</span></div>
+              <div class="faq-a">Any active Great Learning learner can register. You can participate solo or in a team of up to 4 people. All skill levels are welcome.</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+              <div class="faq-q">Is this completely online? <span class="faq-icon">+</span></div>
+              <div class="faq-a">Yes — 100% online. Everything happens on this platform: problem statement, collaboration, submission, and judging.</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+              <div class="faq-q">What format should submissions be in? <span class="faq-icon">+</span></div>
+              <div class="faq-a">GitHub link + demo video/link + a 10-slide PDF presentation. We accept any tech stack.</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+              <div class="faq-q">When is the problem statement revealed? <span class="faq-icon">+</span></div>
+              <div class="faq-a">Exactly at Dec 20, 10:00 AM IST — simultaneously for all 100 teams. No early access.</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /s1 -->
+
+      <!-- ════════════ S2: REGISTRATION ════════════ -->
+      <div class="screen" id="s2">
+        <div class="s2-wrap">
+          <div class="s2-progress">
+            <div class="s2-step-group">
+              <div class="s2-step">
+                <div class="s2-step-circle done">✓</div>
+                <div class="s2-step-line done"></div>
+              </div>
+              <div class="s2-step-label" style="color:var(--green)">Account</div>
+            </div>
+            <div class="s2-step-group">
+              <div class="s2-step">
+                <div class="s2-step-circle active">2</div>
+                <div class="s2-step-line"></div>
+              </div>
+              <div class="s2-step-label" style="color:var(--cyan)">Team Setup</div>
+            </div>
+            <div class="s2-step-group">
+              <div class="s2-step">
+                <div class="s2-step-circle idle">3</div>
+              </div>
+              <div class="s2-step-label" style="color:var(--text3)">Confirm</div>
+            </div>
+          </div>
+
+          <div class="s2-grid">
+            <div class="s2-main-card">
+              <div class="s2-card-head">
+                <div class="s2-card-title">Set Up Your Team</div>
+                <div class="s2-card-sub">Create a new team or join with an existing invite code</div>
+              </div>
+              <div class="s2-card-body">
+                <div class="s2-options">
+                  <div class="s2-opt sel" onclick="this.parentElement.querySelectorAll('.s2-opt').forEach(o=>o.classList.remove('sel'));this.classList.add('sel')">
+                    <div class="s2-opt-icon">🚀</div>
+                    <div class="s2-opt-title">Create New Team</div>
+                    <div class="s2-opt-desc">Start fresh and invite teammates</div>
+                  </div>
+                  <div class="s2-opt" onclick="this.parentElement.querySelectorAll('.s2-opt').forEach(o=>o.classList.remove('sel'));this.classList.add('sel')">
+                    <div class="s2-opt-icon">🔗</div>
+                    <div class="s2-opt-title">Join Existing Team</div>
+                    <div class="s2-opt-desc">Use a 6-digit invite code</div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="label">Team Name <span class="req">*</span></div>
+                  <input class="input filled" value="Neural Ninjas" />
+                </div>
+                <div class="field">
+                  <div class="label">Discoverability</div>
+                  <select class="input" style="background:var(--surface2)">
+                    <option style="background:var(--surface2)">Public — others can find & request to join</option>
+                    <option style="background:var(--surface2)">Private — invite-only</option>
+                  </select>
+                  <div style="font-size:0.68rem;color:var(--text3);margin-top:4px;font-family:'DM Mono',monospace">Public teams appear in Team Marketplace for solo participants</div>
+                </div>
+
+                <div class="divider"></div>
+                <div style="font-size:0.72rem;font-family:'DM Mono',monospace;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em">Invite Link</div>
+                <div style="display:flex;gap:8px;margin-bottom:6px">
+                  <input class="input" style="font-family:'DM Mono',monospace;font-size:0.78rem" value="hackathon.gl.in/join/NN-4821" readonly />
+                  <button class="btn btn-ghost btn-sm" style="white-space:nowrap">Copy</button>
+                </div>
+                <div style="font-size:0.68rem;color:var(--text3)">Share this link with your teammates. Code: <strong style="color:var(--cyan);font-family:'DM Mono',monospace">NN-4821</strong></div>
+
+                <div style="display:flex;gap:8px;margin-top:20px">
+                  <button class="btn btn-ghost" style="flex:1">← Back</button>
+                  <button class="btn btn-primary" style="flex:2">Continue to Confirm →</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div class="team-preview">
+                <div class="tp-header">
+                  <div class="tp-name">Neural Ninjas</div>
+                  <div class="tp-code">CODE: NN-4821</div>
+                </div>
+                <div class="tp-member">
+                  <div class="tp-av" style="background:linear-gradient(135deg,#0044FF,var(--cyan))">AR</div>
+                  <div><div class="tp-mn">Arjun Rao</div><div class="tp-mr">Lead · You</div></div>
+                  <span class="pill pill-cyan" style="font-size:0.58rem">Lead</span>
+                </div>
+                <div class="tp-member">
+                  <div class="tp-slot">+</div>
+                  <div class="tp-mn" style="color:var(--text3)">Invite teammate 2</div>
+                </div>
+                <div class="tp-member">
+                  <div class="tp-slot">+</div>
+                  <div class="tp-mn" style="color:var(--text3)">Invite teammate 3</div>
+                </div>
+                <div class="tp-member" style="border-bottom:none">
+                  <div class="tp-slot">+</div>
+                  <div class="tp-mn" style="color:var(--text3)">Invite teammate 4</div>
+                </div>
+                <div class="tp-cap">
+                  <span class="cap-text">1 / 4</span>
+                  <div class="cap-bar"><div class="cap-fill"></div></div>
+                  <span style="font-size:0.65rem;color:var(--text3);font-family:'DM Mono',monospace">Max 4</span>
+                </div>
+              </div>
+
+              <div style="background:rgba(255,184,48,.06);border:1px solid rgba(255,184,48,.2);border-radius:8px;padding:12px 14px">
+                <div style="font-size:0.72rem;color:var(--amber);font-weight:600;margin-bottom:4px">💡 Tip</div>
+                <div style="font-size:0.72rem;color:var(--text3);line-height:1.5">You can proceed solo now and add up to 3 more teammates until registration closes on Dec 14.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /s2 -->
+
+      <!-- ════════════ S3: DASHBOARD ════════════ -->
+      <div class="screen" id="s3">
+        <div class="s3-topbar">
+          <div class="s3-team-info">
+            <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0044FF,var(--cyan));display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:#fff">NN</div>
+            <div>
+              <div class="s3-team-name">Neural Ninjas</div>
+              <div style="font-size:0.62rem;color:var(--text3);font-family:'DM Mono',monospace">3 / 4 members online</div>
+            </div>
+          </div>
+          <div class="s3-countdown-center">
+            <div style="text-align:center">
+              <div class="s3-cd-sublabel">Time Remaining</div>
+              <div class="s3-cd-big" id="s3-timer">18:44:12</div>
+            </div>
+            <span class="pulse-dot pd-red"></span>
+          </div>
+          <div class="s3-right-actions">
+            <span class="pill pill-green"><span class="pulse-dot pd-green" style="width:5px;height:5px"></span> Event Live</span>
+            <button class="btn btn-ghost btn-sm">FAQ</button>
+          </div>
+        </div>
+
+        <div class="s3-layout">
+          <!-- Left nav -->
+          <div class="s3-leftnav">
+            <div class="s3-nav-item active">📋 Problem Statement</div>
+            <div class="s3-nav-item">📢 Announcements <span class="s3-badge">3</span></div>
+            <div class="s3-nav-item">📤 Submit Project</div>
+            <div class="s3-nav-item">👥 My Team</div>
+            <div class="s3-nav-item">📅 Schedule</div>
+            <div class="s3-nav-item">❓ Help & FAQ</div>
+            <div class="divider" style="margin:8px 0"></div>
+            <div class="s3-nav-item" style="font-size:0.72rem">🎓 Mentor Office Hours</div>
+          </div>
+
+          <!-- Center -->
+          <div class="s3-main">
+            <div class="problem-card">
+              <div class="pc-top">
+                <div style="flex:1">
+                  <div class="pc-badge"><span class="pulse-dot pd-green" style="width:5px;height:5px"></span> Released · Dec 20 · 10:02 AM IST</div>
+                  <div class="pc-title">Reimagining Learner<br>Engagement in EdTech</div>
+                  <div class="pc-desc">Design and prototype a data-driven feature that meaningfully increases learner engagement and course completion on Great Learning's platform. Your solution must be technically feasible, user-centric, and demonstrate measurable business impact...</div>
+                  <div class="pc-read-more">Read full brief + constraints →</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" style="margin-left:16px;flex-shrink:0">↓ PDF</button>
+              </div>
+            </div>
+
+            <div class="gl-card">
+              <div class="gl-card-head">
+                <div class="gl-card-title">📢 Announcements</div>
+                <span style="font-size:0.65rem;color:var(--text3);font-family:'DM Mono',monospace">3 unread</span>
+              </div>
+              <div class="gl-card-body" style="padding:0 18px">
+                <div class="ann-item">
+                  <div class="ann-dot unread"></div>
+                  <div>
+                    <div class="ann-text"><strong>Clarification:</strong> Your solution can be an app prototype, web prototype, or a comprehensive concept deck. All formats are accepted.</div>
+                    <div class="ann-time">2 hours ago</div>
+                  </div>
+                </div>
+                <div class="ann-item">
+                  <div class="ann-dot unread"></div>
+                  <div>
+                    <div class="ann-text"><strong>Mentor Office Hours:</strong> Book a 20-min slot — available at 2 PM and 6 PM today via the Schedule tab.</div>
+                    <div class="ann-time">5 hours ago</div>
+                  </div>
+                </div>
+                <div class="ann-item">
+                  <div class="ann-dot read"></div>
+                  <div>
+                    <div class="ann-text">The hackathon is officially live! Problem statement released. Good luck to all 100 teams. 🚀</div>
+                    <div class="ann-time">Dec 20 · 10:02 AM</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right panel -->
+          <div class="s3-right">
+            <div class="submit-cta-card" onclick="setScreen(4)">
+              <div class="submit-cta-icon">🚀</div>
+              <div class="submit-cta-title">Submit Project</div>
+              <div class="submit-cta-sub">Deadline: Dec 22 · 10:00 AM IST</div>
+              <div class="submit-progress-bar">
+                <div class="submit-progress-fill"></div>
+              </div>
+              <div class="submit-progress-label">72% of time elapsed · Click to open</div>
+            </div>
+
+            <div class="team-status-card">
+              <div class="tsc-head">Team · Neural Ninjas</div>
+              <div class="tm-row"><div class="tm-av" style="background:linear-gradient(135deg,#0044FF,var(--cyan))">AR</div><div class="tm-name">Arjun R.</div><div class="tm-online on"></div></div>
+              <div class="tm-row"><div class="tm-av" style="background:linear-gradient(135deg,#00AA55,var(--green))">KM</div><div class="tm-name">Kavya M.</div><div class="tm-online on"></div></div>
+              <div class="tm-row"><div class="tm-av" style="background:linear-gradient(135deg,#CC0044,var(--red))">PS</div><div class="tm-name">Priya S.</div><div class="tm-online off"></div></div>
+              <div class="tm-row"><div class="tm-av" style="background:linear-gradient(135deg,#AA6600,var(--amber))">VJ</div><div class="tm-name">Varun J.</div><div class="tm-online on"></div></div>
+            </div>
+
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px">
+              <div style="font-size:0.65rem;font-family:'DM Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Quick Links</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <a href="#" style="font-size:0.78rem;color:var(--cyan);text-decoration:none">↗ Problem Statement PDF</a>
+                <a href="#" style="font-size:0.78rem;color:var(--text2);text-decoration:none">↗ Judging Rubric</a>
+                <a href="#" style="font-size:0.78rem;color:var(--text2);text-decoration:none">↗ Book Mentor Slot</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /s3 -->
+
+      <!-- ════════════ S4: SUBMISSION ════════════ -->
+      <div class="screen" id="s4">
+        <div class="s4-head">
+          <div>
+            <div class="s4-title">Submit Your Project</div>
+            <div class="s4-meta">Neural Ninjas · GL Hackathon 2024 · Draft auto-saved 2m ago</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="text-align:right">
+              <div style="font-size:0.62rem;font-family:'DM Mono',monospace;color:var(--text3)">DEADLINE</div>
+              <div style="font-family:'DM Mono',monospace;font-weight:700;color:var(--red);font-size:0.9rem">Dec 22 · 10:00 AM IST</div>
+            </div>
+            <div style="background:var(--red-dim);border:1px solid rgba(255,77,106,.3);border-radius:6px;padding:8px 14px;text-align:center">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--red);letter-spacing:.06em" id="s4-timer">18:44</div>
+              <div style="font-size:0.58rem;color:var(--red);opacity:.6;font-family:'DM Mono',monospace">remaining</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s4-body">
+          <div class="s4-form">
+            <div class="form-section">
+              <div class="form-section-title">// 01 — Project Details</div>
+              <div class="field">
+                <div class="label">Project Name <span class="req">*</span></div>
+                <input class="input filled" value="LearnLoop — Adaptive Engagement Engine" />
+              </div>
+              <div class="field">
+                <div class="label">One-line Description <span class="req">*</span> <span style="color:var(--text3);font-weight:400">(max 120 chars)</span></div>
+                <input class="input filled" value="ML-powered system that personalizes learning paths based on behavioral signals, reducing dropout by ~40%." />
+              </div>
+              <div class="field">
+                <div class="label">Full Description <span class="req">*</span></div>
+                <textarea class="textarea" style="height:80px">Our solution, LearnLoop, uses a multi-armed bandit algorithm to dynamically adjust content sequencing, notification timing, and social nudges for each learner. We trained on synthetic behavioral data to validate a 40% improvement in session resumption...</textarea>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">// 02 — Links & Files</div>
+              <div class="field">
+                <div class="label">GitHub Repository <span class="req">*</span></div>
+                <input class="input filled" style="font-family:'DM Mono',monospace;font-size:0.78rem" value="https://github.com/neuralninjas/learnloop" />
+              </div>
+              <div class="field">
+                <div class="label">Demo Link <span class="req">*</span> <span style="color:var(--text3);font-weight:400">(YouTube, Loom, or live URL)</span></div>
+                <input class="input" style="font-family:'DM Mono',monospace;font-size:0.78rem" placeholder="https://loom.com/share/..." />
+              </div>
+              <div class="field">
+                <div class="label">Presentation Deck <span class="req">*</span> <span style="color:var(--text3);font-weight:400">(PDF · max 10 slides · 10MB)</span></div>
+                <div class="upload-zone">
+                  <div class="upload-icon">📁</div>
+                  <div class="upload-text">Drag & drop PDF here, or <span style="color:var(--cyan);cursor:pointer;font-weight:600">browse files</span></div>
+                  <div class="upload-hint">Only PDF accepted · Max 10 slides · Max 10MB</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section-title">// 03 — Tech Stack</div>
+              <div class="tags-wrap">
+                <span class="tag tag-on">Python</span>
+                <span class="tag tag-on">React</span>
+                <span class="tag tag-on">ML / AI</span>
+                <span class="tag tag-off" onclick="this.classList.toggle('tag-on');this.classList.toggle('tag-off')">Node.js</span>
+                <span class="tag tag-off" onclick="this.classList.toggle('tag-on');this.classList.toggle('tag-off')">SQL</span>
+                <span class="tag tag-off" onclick="this.classList.toggle('tag-on');this.classList.toggle('tag-off')">AWS</span>
+                <span class="tag tag-off" onclick="this.classList.toggle('tag-on');this.classList.toggle('tag-off')">Flutter</span>
+                <span class="tag tag-off" onclick="this.classList.toggle('tag-on');this.classList.toggle('tag-off')">GCP</span>
+                <span class="tag tag-off" onclick="this.classList.toggle('tag-on');this.classList.toggle('tag-off')">Other</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="s4-sidebar">
+            <div>
+              <div style="font-size:0.65rem;font-family:'DM Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px">Submission Checklist</div>
+              <div class="checklist">
+                <div class="check-item"><div class="check-icon ci-done">✓</div><span class="check-text-done">Project name</span></div>
+                <div class="check-item"><div class="check-icon ci-done">✓</div><span class="check-text-done">One-line description</span></div>
+                <div class="check-item"><div class="check-icon ci-done">✓</div><span class="check-text-done">Full description</span></div>
+                <div class="check-item"><div class="check-icon ci-done">✓</div><span class="check-text-done">GitHub link</span></div>
+                <div class="check-item"><div class="check-icon ci-pend"></div><span class="check-text">Demo link</span></div>
+                <div class="check-item"><div class="check-icon ci-pend"></div><span class="check-text">Presentation PDF</span></div>
+              </div>
+            </div>
+
+            <div class="autosave-bar">
+              <span>💾</span>
+              <span class="autosave-text">Draft auto-saved · 2 min ago</span>
+            </div>
+
+            <div class="version-history">
+              <div class="vh-head">Submission History</div>
+              <div class="vh-row" style="color:var(--text3)">No previous submissions</div>
+            </div>
+
+            <div style="background:rgba(255,184,48,.06);border:1px solid rgba(255,184,48,.2);border-radius:8px;padding:12px">
+              <div style="font-size:0.7rem;color:var(--amber);font-weight:600;margin-bottom:4px">⚠ Note</div>
+              <div style="font-size:0.7rem;color:var(--text3);line-height:1.5">You may re-submit before the deadline. Your <strong style="color:var(--text2)">latest version</strong> will be evaluated.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s4-footer">
+          <div class="s4-footer-note">By submitting, you confirm this is original work created during the hackathon period, and you agree to the hackathon terms & conditions.</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost">Save Draft</button>
+            <button class="btn btn-lime">🔒 Lock & Submit</button>
+          </div>
+        </div>
+      </div><!-- /s4 -->
+
+      <!-- ════════════ S5: JUDGE ════════════ -->
+      <div class="screen" id="s5">
+        <div class="s5-head">
+          <div class="s5-judge-pill">
+            <div class="s5-j-av">SG</div>
+            <div><div class="s5-j-name">Dr. Sneha Gupta</div><div class="s5-j-track">Judge · Track B</div></div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.06em;color:var(--text2)">JUDGE DASHBOARD</div>
+          <div class="s5-progress">
+            <div class="s5-prog-num">8 / 20</div>
+            <div class="s5-prog-label">submissions scored</div>
+            <div class="s5-prog-bar"><div class="s5-prog-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="s5-layout">
+          <div class="s5-list">
+            <div class="s5-list-head">
+              <span>Assigned (20)</span>
+              <span style="color:var(--green)">8 done</span>
+            </div>
+            <div class="s5-sub-item active">
+              <div class="s5-sub-team">Neural Ninjas</div>
+              <div class="s5-sub-proj">LearnLoop — Adaptive Engagement Engine</div>
+              <div class="s5-sub-footer"><span class="pill pill-cyan" style="font-size:0.6rem">Reviewing</span></div>
+            </div>
+            <div class="s5-sub-item">
+              <div class="s5-sub-team">Code Crusaders</div>
+              <div class="s5-sub-proj">PathFinder AI Mentorship Bot</div>
+              <div class="s5-sub-footer"><span class="pill pill-green" style="font-size:0.6rem">Scored</span><span class="s5-score-preview">82 / 100</span></div>
+            </div>
+            <div class="s5-sub-item">
+              <div class="s5-sub-team">DataDynamos</div>
+              <div class="s5-sub-proj">SkillGraph Recommender</div>
+              <div class="s5-sub-footer"><span class="pill pill-green" style="font-size:0.6rem">Scored</span><span class="s5-score-preview">74 / 100</span></div>
+            </div>
+            <div class="s5-sub-item">
+              <div class="s5-sub-team">Algo Architects</div>
+              <div class="s5-sub-proj">Peer Learning Network</div>
+              <div class="s5-sub-footer"><span class="pill pill-amber" style="font-size:0.6rem">Pending</span></div>
+            </div>
+            <div class="s5-sub-item">
+              <div class="s5-sub-team">Binary Bandits</div>
+              <div class="s5-sub-proj">Gamified Progress Tracker</div>
+              <div class="s5-sub-footer"><span class="pill pill-amber" style="font-size:0.6rem">Pending</span></div>
+            </div>
+          </div>
+
+          <div class="s5-detail">
+            <div class="s5-det-header">
+              <div class="s5-det-team">Neural Ninjas</div>
+              <div class="s5-det-project">LearnLoop — Adaptive Engagement Engine</div>
+              <div class="s5-links">
+                <div class="s5-link-btn">📁 GitHub ↗</div>
+                <div class="s5-link-btn">▶️ Demo ↗</div>
+                <div class="s5-link-btn">📊 Deck ↗</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="rubric-title">// Scoring Rubric — Drag sliders to score 1–10</div>
+
+            <div class="criterion">
+              <div class="crit-row"><span class="crit-name">Innovation & Originality</span><div class="crit-right"><span class="crit-weight">20%</span><span class="crit-score">8</span></div></div>
+              <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" style="width:80%"></div><div class="slider-thumb" style="left:80%"></div></div></div>
+              <div class="scale-labels"><span>1 · Minimal</span><span>5 · Average</span><span>10 · Exceptional</span></div>
+            </div>
+            <div class="criterion">
+              <div class="crit-row"><span class="crit-name">Technical Execution</span><div class="crit-right"><span class="crit-weight">25%</span><span class="crit-score">7</span></div></div>
+              <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" style="width:70%"></div><div class="slider-thumb" style="left:70%"></div></div></div>
+              <div class="scale-labels"><span>1 · Minimal</span><span>5 · Average</span><span>10 · Exceptional</span></div>
+            </div>
+            <div class="criterion">
+              <div class="crit-row"><span class="crit-name">Problem-Solution Fit</span><div class="crit-right"><span class="crit-weight">25%</span><span class="crit-score">9</span></div></div>
+              <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" style="width:90%"></div><div class="slider-thumb" style="left:90%"></div></div></div>
+              <div class="scale-labels"><span>1 · Minimal</span><span>5 · Average</span><span>10 · Exceptional</span></div>
+            </div>
+            <div class="criterion">
+              <div class="crit-row"><span class="crit-name">Presentation Quality</span><div class="crit-right"><span class="crit-weight">15%</span><span class="crit-score">7</span></div></div>
+              <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" style="width:70%"></div><div class="slider-thumb" style="left:70%"></div></div></div>
+              <div class="scale-labels"><span>1 · Minimal</span><span>5 · Average</span><span>10 · Exceptional</span></div>
+            </div>
+            <div class="criterion">
+              <div class="crit-row"><span class="crit-name">Scalability & Impact</span><div class="crit-right"><span class="crit-weight">15%</span><span class="crit-score">8</span></div></div>
+              <div class="slider-wrap"><div class="slider-track"><div class="slider-fill" style="width:80%"></div><div class="slider-thumb" style="left:80%"></div></div></div>
+              <div class="scale-labels"><span>1 · Minimal</span><span>5 · Average</span><span>10 · Exceptional</span></div>
+            </div>
+
+            <div class="total-row">
+              <div>
+                <div class="total-label">Weighted Total Score</div>
+                <div class="total-out" style="font-family:'DM Mono',monospace;font-size:0.65rem">(8×0.2)+(7×0.25)+(9×0.25)+(7×0.15)+(8×0.15)</div>
+              </div>
+              <div style="text-align:right"><div class="total-score">79.0</div><div class="total-out">/ 100</div></div>
+            </div>
+
+            <div class="comment-box">
+              <div class="label" style="margin-bottom:6px">Judge Comments <span style="color:var(--text3);font-weight:400">(Optional)</span></div>
+              <textarea class="comment-textarea" placeholder="Share qualitative feedback for the team..."></textarea>
+            </div>
+            <div class="judge-actions">
+              <button class="btn btn-ghost" style="flex:1">Save Draft</button>
+              <button class="btn btn-primary" style="flex:2">Submit Scores ✓</button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /s5 -->
+
+      <!-- ════════════ S6: LEADERBOARD ════════════ -->
+      <div class="screen" id="s6">
+        <div class="s6-hero">
+          <div class="s6-hero-inner">
+            <div class="s6-title">FINAL <em>RESULTS</em></div>
+            <div class="s6-sub">Great Learning Online Hackathon 2024 · Results Announced Dec 25</div>
+            <div class="s6-stats-row">
+              <div class="s6-hstat"><div class="s6-hstat-n">100</div><div class="s6-hstat-l">Teams Entered</div></div>
+              <div class="s6-hstat"><div class="s6-hstat-n">87</div><div class="s6-hstat-l">Submitted</div></div>
+              <div class="s6-hstat"><div class="s6-hstat-n">87%</div><div class="s6-hstat-l">Completion</div></div>
+              <div class="s6-hstat"><div class="s6-hstat-n">5</div><div class="s6-hstat-l">Judges</div></div>
+              <div class="s6-hstat"><div class="s6-hstat-n">₹1.5L</div><div class="s6-hstat-l">Distributed</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s6-podium">
+          <div class="podium-card p2">
+            <div class="medal">🥈</div>
+            <div class="pod-rank">2nd Place</div>
+            <div class="pod-team">Code Crusaders</div>
+            <div class="pod-project">PathFinder AI</div>
+            <div class="pod-score">88.4</div>
+            <div class="pod-prize">₹50,000</div>
+          </div>
+          <div class="podium-card p1">
+            <div class="medal">🥇</div>
+            <div class="pod-rank">1st Place</div>
+            <div class="pod-team">Neural Ninjas</div>
+            <div class="pod-project">LearnLoop</div>
+            <div class="pod-score">92.1</div>
+            <div class="pod-prize">₹75,000</div>
+          </div>
+          <div class="podium-card p3">
+            <div class="medal">🥉</div>
+            <div class="pod-rank">3rd Place</div>
+            <div class="pod-team">DataDynamos</div>
+            <div class="pod-project">SkillGraph</div>
+            <div class="pod-score">85.7</div>
+            <div class="pod-prize">₹25,000</div>
+          </div>
+        </div>
+
+        <div class="s6-table-section">
+          <div class="s6-table-head">
+            <span style="font-size:0.65rem;font-family:'DM Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:.1em">All Results (87 submissions)</span>
+            <button class="btn btn-ghost btn-sm">↓ Export CSV</button>
+          </div>
+          <table class="s6-table">
+            <thead>
+              <tr><th>Rank</th><th>Team</th><th>Project</th><th>Score</th><th>Bar</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <td class="s6-rank-num">4</td><td class="s6-team-cell">Algo Architects</td><td class="s6-proj-cell">Real-time Peer Learning Network</td><td class="s6-score-val">83.2</td>
+                <td class="score-bar-cell"><div class="score-bar"><div class="score-bar-fill" style="width:83%"></div></div></td>
+                <td><span class="pill pill-green" style="font-size:0.6rem">Evaluated</span></td>
+              </tr>
+              <tr>
+                <td class="s6-rank-num">5</td><td class="s6-team-cell">Binary Bandits</td><td class="s6-proj-cell">Gamified Progress Tracker</td><td class="s6-score-val">79.8</td>
+                <td class="score-bar-cell"><div class="score-bar"><div class="score-bar-fill" style="width:80%"></div></div></td>
+                <td><span class="pill pill-green" style="font-size:0.6rem">Evaluated</span></td>
+              </tr>
+              <tr>
+                <td class="s6-rank-num">6</td><td class="s6-team-cell">Syntax Stars</td><td class="s6-proj-cell">Micro-Learning Scheduler</td><td class="s6-score-val">76.5</td>
+                <td class="score-bar-cell"><div class="score-bar"><div class="score-bar-fill" style="width:77%"></div></div></td>
+                <td><span class="pill pill-green" style="font-size:0.6rem">Evaluated</span></td>
+              </tr>
+              <tr>
+                <td class="s6-rank-num">7</td><td class="s6-team-cell">The Iterators</td><td class="s6-proj-cell">Smart Deadline Nudger</td><td class="s6-score-val">74.0</td>
+                <td class="score-bar-cell"><div class="score-bar"><div class="score-bar-fill" style="width:74%"></div></div></td>
+                <td><span class="pill pill-green" style="font-size:0.6rem">Evaluated</span></td>
+              </tr>
+              <tr>
+                <td class="s6-rank-num">8</td><td class="s6-team-cell">Lambda Labs</td><td class="s6-proj-cell">Cohort Connection Engine</td><td class="s6-score-val">71.3</td>
+                <td class="score-bar-cell"><div class="score-bar"><div class="score-bar-fill" style="width:71%"></div></div></td>
+                <td><span class="pill pill-green" style="font-size:0.6rem">Evaluated</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div><!-- /s6 -->
+
+    </div><!-- /content-area -->
+
+    <!-- BOTTOM NAV BAR -->
+    <div class="screen-nav">
+      <button class="sn-btn active" onclick="setScreen(1)" id="snb-1">🏠 Landing</button>
+      <button class="sn-btn" onclick="setScreen(2)" id="snb-2">👥 Registration</button>
+      <button class="sn-btn" onclick="setScreen(3)" id="snb-3">⚡ Dashboard</button>
+      <button class="sn-btn" onclick="setScreen(4)" id="snb-4">📤 Submission</button>
+      <button class="sn-btn" onclick="setScreen(5)" id="snb-5">⚖️ Judge</button>
+      <button class="sn-btn" onclick="setScreen(6)" id="snb-6">🏆 Results</button>
+    </div>
+  </div><!-- /viewport -->
+</div><!-- /app -->
+
+<script>
+const screens = {
+  1: { title: "Landing Page",       meta: "Public · Pre-event",         page: "Landing Page",       pill: "01 / 06", name: "Event Landing Page",       t1: "Public",       t1c: "chip-cyan",  t2: "Pre-event",      t2c: "chip-green" },
+  2: { title: "Team Registration",  meta: "Participant · Step 2/3",     page: "Registration",       pill: "02 / 06", name: "Team Formation & Registration", t1: "P0 Critical", t1c: "chip-red",   t2: "Participant",    t2c: "chip-cyan"  },
+  3: { title: "Dashboard",          meta: "Participant · During Event",  page: "Dashboard",          pill: "03 / 06", name: "Participant Dashboard",    t1: "P0 Critical", t1c: "chip-red",   t2: "During Event",   t2c: "chip-green" },
+  4: { title: "Submission Portal",  meta: "Participant · Active",       page: "Submission",         pill: "04 / 06", name: "Project Submission Portal",t1: "P0 Critical", t1c: "chip-red",   t2: "Time-gated",     t2c: "chip-cyan"  },
+  5: { title: "Judge Dashboard",    meta: "Judge · Post-submission",    page: "Judge Panel",        pill: "05 / 06", name: "Judge Scoring Dashboard",  t1: "P1 Important",t1c: "chip-cyan",  t2: "Judge View",     t2c: "chip-green" },
+  6: { title: "Leaderboard",        meta: "Public · Post-event",        page: "Results",            pill: "06 / 06", name: "Final Leaderboard",        t1: "P2",          t1c: "chip-green", t2: "Post-event",     t2c: "chip-cyan"  },
+};
+
+let current = 1;
+
+function setScreen(n) {
+  // hide all
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.slink').forEach(l => l.classList.remove('active'));
+  document.querySelectorAll('.sn-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.rail-btn').forEach(b => b.classList.remove('active'));
+
+  document.getElementById('s' + n).classList.add('active');
+  document.getElementById('slink-' + n).classList.add('active');
+  document.getElementById('snb-' + n).classList.add('active');
+  document.querySelectorAll('.rail-btn')[n - 1]?.classList.add('active');
+
+  const m = screens[n];
+  document.getElementById('sb-screen-title').textContent = m.title;
+  document.getElementById('sb-meta').textContent = m.meta;
+  document.getElementById('tb-page').textContent = m.page;
+  document.getElementById('tb-pill').textContent = m.pill;
+  document.getElementById('tb-name').textContent = m.name;
+  const t1 = document.getElementById('tb-tag1');
+  const t2 = document.getElementById('tb-tag2');
+  t1.className = 'tb-chip ' + m.t1c;
+  t1.textContent = m.t1;
+  t2.className = 'tb-chip ' + m.t2c;
+  t2.textContent = m.t2;
+
+  current = n;
+}
+
+// ── Countdown Timer (landing page) ──
+function updateCd() {
+  const now = new Date();
+  const target = new Date();
+  target.setDate(target.getDate() + 12);
+  target.setHours(now.getHours() + 6, now.getMinutes() + 44, now.getSeconds() + 22);
+  const diff = target - now;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+updateCd(); setInterval(updateCd, 1000);
+
+// ── Live clock for dashboard ──
+function updateLive() {
+  const n = new Date();
+  const h = String(23 - n.getHours()).padStart(2,'0');
+  const m = String(59 - n.getMinutes()).padStart(2,'0');
+  const s = String(59 - n.getSeconds()).padStart(2,'0');
+  const val = h + ':' + m + ':' + s;
+  const el3 = document.getElementById('s3-timer');
+  const el4 = document.getElementById('s4-timer');
+  if (el3) el3.textContent = val;
+  if (el4) el4.textContent = h + ':' + m;
+}
+updateLive(); setInterval(updateLive, 1000);
+
+// ── Init ──
+setScreen(1);
+</script>
+</body>
+</html>
